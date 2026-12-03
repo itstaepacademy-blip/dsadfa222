@@ -55,7 +55,7 @@
 
   <script>
     document.getElementById("buy-btn").addEventListener("click", () => {
-      const name = document.getElementById("viewer-name").value;
+      const name = document.getElementById("viewer-name").value.trim();
       const type = document.getElementById("ticket-type").value;
       const count = Number(document.getElementById("tickets-count").value);
       const receipt = document.getElementById("receipt");
@@ -63,13 +63,16 @@
       // БАГ 1: нет проверки на пустое имя зрителя
       // БАГ 2: принимается 0 или отрицательное количество билетов
       // БАГ 3: для VIP-зала цена считается как 300 тг вместо 3000 тг
-      const pricePerTicket = type === "vip" ? 300 : 1500;
-      const total = pricePerTicket * count;
+      if (!name || !Number.isInteger(count) || count <= 0) {
+    receipt.style.display = "block";
+    receipt.style.background = "#fee2e2";
+    receipt.style.color = "#991b1b";
+    receipt.textContent = "Ошибка: введите имя и количество билетов от 1.";
+    return;
+}
 
-      receipt.style.display = "block";
-      receipt.style.background = "#dcfce7";
-      receipt.style.color = "#166534";
-      receipt.textContent = `Билеты оформлены на: ${name}. К оплате: ${total} тг.`;
+    const pricePerTicket = type === "vip" ? 300 : 1500;
+    const total = pricePerTicket * count;
     });
   </script>
 </body>
